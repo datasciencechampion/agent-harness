@@ -25,7 +25,8 @@ if __name__ == "__main__":
             for c in m["tool_calls"]:
                 print(f"model → {c['function']['name']}({c['function']['arguments']})")
         elif m["role"] == "tool":
-            print(f"   {m['content'][:140]}")
+            mark = "✕" if m["content"].startswith('{"error"') else "✓"
+            print(f"   {mark} {m['content'][:140]}")
     print(f"\n{result.reason}: {result.text}")
     print(f"Ledger: {json.dumps(list(REFUNDS.values()))}")
     print(f"Total refunded for O-1001: ${refunded_total('O-1001'):.2f}")

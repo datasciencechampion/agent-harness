@@ -5,6 +5,8 @@ ORDERS = {
                "status": "Delivered", "delivered": "2026-11-20", "customer_id": "C-17"},
     "O-1002": {"order_id": "O-1002", "item": "USB-C cable", "total_usd": 12.50,
                "status": "In transit", "expected": "2026-12-09", "customer_id": "C-17"},
+    "O-1003": {"order_id": "O-1003", "item": "Office chair", "total_usd": 80.00,
+               "status": "Delivered", "delivered": "2026-11-21", "customer_id": "C-42"},
 }
 
 CUSTOMERS = {

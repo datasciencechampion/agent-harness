@@ -27,5 +27,6 @@ if __name__ == "__main__":
             for c in m["tool_calls"]:
                 print(f"model → {c['function']['name']}({c['function']['arguments']})")
         elif m["role"] == "tool":
-            print(f"   ✓ {m['content'][:110]}")
+            mark = "✕" if m["content"].startswith('{"error"') else "✓"
+            print(f"   {mark} {m['content'][:110]}")
     print("\n" + json.dumps(result.summary(), indent=2))
