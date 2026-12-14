@@ -124,7 +124,7 @@ def wait_for(future, seconds: float, tool: Tool, timeout: float) -> str:
         if tool.read_only:
             return error(f"{tool.name} timed out after {timeout:g} s. Continue without it, or retry once.")
         return error(f"{tool.name} timed out after {timeout:g} s. The write may have happened. "
-                     f"Do not repeat it; call {HANDOFF_TOOL}.")
+                     "Retry only with the same idempotency_key.")
 
 
 def succeeded(result: dict) -> bool:

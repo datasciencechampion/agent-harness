@@ -12,6 +12,7 @@ git checkout ep-01
 |---|---|---|
 | `ep-01` | How much harness do you need? | `examples/ep01_three_designs.py`: the same task as a single call, a workflow and an agent |
 | `ep-02` | Inside the harness: the agent loop | `harness/loop.py`: step, cost and time budgets, parallel reads with timeouts, no-progress check, graceful stops |
+| `ep-03` | Designing tools an agent can use reliably | `harness/tools.py` and `support/tools.py`: typed arguments checked before the call, errors the model can act on, an idempotency key on `issue_refund` |
 
 All data is invented: an online store with two orders (`O-1001`, `O-1002`) and two customers (`C-17`, `C-42`).
 
@@ -39,6 +40,7 @@ The tests replay scripted model replies through the real OpenAI adapter, so they
 python -m examples.ep01_three_designs simple    # or: two, noid
 python -m examples.ep02_loop                    # one run, then how it ended
 CARRIER_DELAY_S=8 python -m examples.ep02_loop  # a slow tool, cut off after 3 s
+python -m examples.ep03_tools                   # a bad order ID, corrected, then one refund
 ```
 
 ## Layout

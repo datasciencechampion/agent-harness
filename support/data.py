@@ -15,8 +15,17 @@ CUSTOMERS = {
     "C-42": {"customer_id": "C-42", "tier": "premium", "history": []},
 }
 
+# The refund ledger, keyed by idempotency key.
+REFUNDS: dict[str, dict] = {}
+
+
+def refunded_total(order_id: str) -> float:
+    return round(sum(r["amount_usd"] for r in REFUNDS.values() if r["order_id"] == order_id), 2)
+
+
 TICKETS = {
     "simple": "Hi, my order O-1001 arrived with a cracked base. I would like a refund please.",
     "two": "Order O-1001 arrived damaged and order O-1002 has not arrived yet. Please refund both.",
     "noid": "My package never showed up and I want my money back.",
+    "bare_id": "Ticket 881: Desk lamp, order 1001, arrived broken. Refund please.",
 }

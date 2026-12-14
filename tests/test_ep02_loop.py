@@ -6,7 +6,7 @@ import time
 from harness.loop import Limits, run_agent
 from harness.tools import Tool
 from support.data import TICKETS
-from support.tools import SUPPORT_TOOLS
+from support.tools import SUPPORT_TOOLS, OrderArgs
 from tests.fakes import calls, fake_model, text
 
 TICKET = TICKETS["simple"]
@@ -21,8 +21,7 @@ def sleeper(name, seconds, read_only=True, log=None):
         if log is not None:
             log.append(("end", name))
         return {"tool": name, "order_id": order_id}
-    params = {"type": "object", "properties": {"order_id": {"type": "string"}}, "required": ["order_id"]}
-    return Tool(name, f"{name} (test)", params, fn, read_only=read_only)
+    return Tool(name, f"{name} (test)", OrderArgs, fn, read_only=read_only)
 
 
 def test_normal_ticket_finishes_with_reason_done():
