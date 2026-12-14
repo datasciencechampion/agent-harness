@@ -1,0 +1,13 @@
+[project]
+name = "agent-harness"
+version = "0.4.0"
+description = "Companion code for the Agent Harness video series: a small, readable agent harness in Python."
+requires-python = ">=3.10"
+dependencies = ["openai>=1.40", "pydantic>=2.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
